@@ -1,0 +1,20 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = plasma-workspace
+Target = plasma-desktop
+
+# Also run when this package itself is installed or upgraded, so the overrides
+# land immediately even if Plasma was already installed and is not part of the
+# transaction (e.g. pacman -U, or a Plasma package that is already current).
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = plasma-modified-defaults-mx
+
+[Action]
+Description = Re-applying MX Plasma defaults
+When = PostTransaction
+Exec = /usr/bin/mx-plasma-defaults-apply

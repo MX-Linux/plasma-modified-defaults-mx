@@ -49,7 +49,15 @@ launcher.writeConfig(
 )
 //panel.addWidget("org.kde.plasma.showActivityManager")
 panel.addWidget("org.kde.plasma.pager")
-panel.addWidget("org.kde.plasma.icontasks")
+var tasks = panel.addWidget("org.kde.plasma.icontasks")
+// The task manager's config schema is compiled into the applet, so the shipped
+// main.xml is not read; seed the MX launchers here instead.
+tasks.currentConfigGroup = ["General"]
+tasks.writeConfig("launchers", [
+    "applications:systemsettings.desktop",
+    "applications:org.kde.dolphin.desktop",
+    "applications:firefox.desktop"
+])
 panel.addWidget("org.kde.plasma.marginsseparator")
 
 /* Next up is determining whether to add the Input Method Panel

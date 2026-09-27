@@ -10,8 +10,8 @@
 
 # Maintainer: Dolphin Oracle <dolphinoracle@gmail.com>
 pkgname=plasma-modified-defaults-mx
-pkgver=25.11.01mx25
-pkgrel=2
+pkgver=26.09.01mx25
+pkgrel=1
 pkgdesc="modified plasma defaults for mx and antiX linux"
 arch=('any')
 url="https://github.com/MX-Linux/plasma-modified-defaults-mx"

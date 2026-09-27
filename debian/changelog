@@ -1,3 +1,12 @@
+plasma-modified-defaults-mx (26.09.01mx25) mx; urgency=medium
+
+  * new panels show the MX logo on the start menu button and the MX favorites,
+    with System Monitor in place of the old KSysGuard
+  * new panels have System Settings, Dolphin and Firefox pinned to the task
+    manager
+
+ -- Adrian <adrian@mxlinux.org>  Sun, 27 Sep 2026 12:29:21 -0400
+
 plasma-modified-defaults-mx (25.11.01mx25) mx; urgency=medium
 
   * remove README

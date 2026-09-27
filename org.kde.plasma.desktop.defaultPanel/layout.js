@@ -21,7 +21,32 @@ if (panel.formFactor === "horizontal") {
     }
 }
 
-panel.addWidget("org.kde.plasma.kicker")
+// Choose which launcher to add: org.kde.plasma.kicker or org.kde.plasma.kickoff
+var launcherApplet = "org.kde.plasma.kicker"
+var launcher = panel.addWidget(launcherApplet)
+// Seed defaults for new layouts so they don't rely on KConfig schema defaults.
+launcher.currentConfigGroup = ["General"]
+if (launcherApplet === "org.kde.plasma.kickoff") {
+    // Kickoff has no custom button image option; it takes an image path as its icon.
+    launcher.writeConfig("icon", "/usr/share/icons/mxfcelogo-rounded.png")
+} else {
+    launcher.writeConfig("useCustomButtonImage", true)
+    launcher.writeConfig("customButtonImage", "file:///usr/share/icons/mxfcelogo-rounded.png")
+    launcher.writeConfig("icon", "start-here-kde")
+}
+launcher.writeConfig(
+    launcherApplet === "org.kde.plasma.kickoff" ? "favorites" : "favoriteApps",
+    [
+        "conky-toggle.desktop",
+        "libreoffice-startcenter.desktop",
+        "mx-tools.desktop",
+        "mx-packageinstaller.desktop",
+        "Help.desktop",
+        "org.kde.konsole.desktop",
+        "org.kde.plasma-systemmonitor.desktop",
+        "Quick_System_Info.desktop"
+    ]
+)
 //panel.addWidget("org.kde.plasma.showActivityManager")
 panel.addWidget("org.kde.plasma.pager")
 panel.addWidget("org.kde.plasma.icontasks")
@@ -73,4 +98,3 @@ if (langIds.indexOf(languageId) != -1) {
 panel.addWidget("org.kde.plasma.systemtray")
 panel.addWidget("org.kde.plasma.digitalclock")
 panel.addWidget("org.kde.plasma.showdesktop")
-

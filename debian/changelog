@@ -1,4 +1,4 @@
-plasma-modified-defaults-mx (26.8.01mx27) mx; urgency=medium
+plasma-modified-defaults-mx (27.8.02mx27) mx; urgency=medium
 
   * set icon with default panel
   * remove kicker and kickoff overrides
